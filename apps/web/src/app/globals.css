@@ -1,0 +1,313 @@
+@import "tailwindcss";
+
+/* ───────────────────────── EoS tokens ─────────────────────────
+   70% void/obsidian · 20% bone · 8% iron/smoke · 2% ember.
+   The accent works because it is rare. EoS is dark-only by design. */
+:root {
+  --eos-void: #050505;
+  --eos-obsidian: #0a0a0b;
+  --eos-ash: #121214;
+  --eos-iron: #1a1a1d;
+  --eos-smoke: #2a2728;
+
+  --eos-bone: #e9e2d6;
+  --eos-bone-muted: #a69e92;
+
+  --eos-ember: #ff4d1f;
+  --eos-inferno: #ff6a00;
+  --eos-molten: #ffb000;
+  --eos-blood: #8e160f;
+  --eos-blood-deep: #460906;
+
+  --eos-ok: #8faf87;
+  --eos-info: #8d9ba8;
+  --eos-warn: #d99a3d;
+  --eos-danger: #d34b3f;
+
+  --background: var(--eos-void);
+  --foreground: var(--eos-bone);
+  --card: var(--eos-obsidian);
+  --card-foreground: var(--eos-bone);
+  --popover: var(--eos-ash);
+  --popover-foreground: var(--eos-bone);
+  --primary: var(--eos-ember);
+  --primary-foreground: #120705;
+  --secondary: var(--eos-iron);
+  --secondary-foreground: var(--eos-bone);
+  --muted: var(--eos-ash);
+  --muted-foreground: var(--eos-bone-muted);
+  --accent: var(--eos-inferno);
+  --accent-foreground: #120705;
+  --destructive: var(--eos-danger);
+  --border: oklch(0.26 0.012 35 / 0.72);
+  --input: var(--eos-iron);
+  --ring: var(--eos-ember);
+  --radius: 0.875rem;
+
+  --header-height: 4.25rem;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-void: var(--eos-void);
+  --color-obsidian: var(--eos-obsidian);
+  --color-ash: var(--eos-ash);
+  --color-iron: var(--eos-iron);
+  --color-smoke: var(--eos-smoke);
+  --color-bone: var(--eos-bone);
+  --color-bone-muted: var(--eos-bone-muted);
+  --color-ember: var(--eos-ember);
+  --color-inferno: var(--eos-inferno);
+  --color-molten: var(--eos-molten);
+  --color-blood: var(--eos-blood);
+  --color-blood-deep: var(--eos-blood-deep);
+  --color-ok: var(--eos-ok);
+  --color-info: var(--eos-info);
+  --color-warn: var(--eos-warn);
+  --color-danger: var(--eos-danger);
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-cinzel), ui-serif, Georgia, serif;
+
+  --text-hero: clamp(3rem, 6.4vw, 6.75rem);
+  --text-h1: clamp(2.6rem, 6vw, 6rem);
+  --text-h2: clamp(2.1rem, 4.4vw, 4.25rem);
+  --text-h3: clamp(1.5rem, 2.6vw, 2.4rem);
+
+  --ease-ui: cubic-bezier(0.215, 0.61, 0.355, 1);
+  --ease-reveal: cubic-bezier(0.165, 0.84, 0.44, 1);
+
+  --animate-breathe: eos-breathe 7s ease-in-out infinite;
+  --animate-scan: eos-scan 2.4s ease-in-out infinite;
+  --animate-pulse-ember: eos-pulse-ember 1.8s ease-in-out infinite;
+  --animate-shimmer: eos-shimmer 1.8s linear infinite;
+}
+
+@layer base {
+  * {
+    border-color: var(--border);
+  }
+
+  html {
+    background: var(--background);
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: calc(var(--header-height) + 1rem);
+  }
+
+  /* html carries the void colour; body stays transparent so the landing page's fixed
+     Evil Eye backdrop (z-index −10) can show through. */
+  body {
+    background: transparent;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--eos-ember) 45%, transparent);
+    color: var(--eos-bone);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--eos-ember);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+}
+
+@layer components {
+  /* Micro-label: tracked uppercase metadata (“ROBINHOOD TESTNET”, “SOURCE · RPC”). */
+  .eos-label {
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--eos-bone-muted);
+  }
+
+  .eos-display {
+    font-family: var(--font-display);
+    letter-spacing: 0.04em;
+    line-height: 0.98;
+  }
+
+  /* Grain lives on large dark fields only — never over small body text. */
+  .eos-grain {
+    position: relative;
+    isolation: isolate;
+  }
+  .eos-grain::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.06;
+    mix-blend-mode: overlay;
+    background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+  }
+
+  .eos-vignette {
+    background: radial-gradient(
+      120% 90% at 50% 40%,
+      transparent 40%,
+      color-mix(in oklab, var(--eos-void) 85%, transparent) 100%
+    );
+  }
+
+  .eos-hairline {
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in oklab, var(--eos-ember) 70%, transparent) 50%,
+      transparent
+    );
+    height: 1px;
+  }
+
+  .eos-scrollbar {
+    scrollbar-width: thin;
+    scrollbar-color: var(--eos-smoke) transparent;
+  }
+}
+
+/* ───────────── Hero Eye stage ─────────────
+   Static frame of the Evil Eye (scripts/render-eye-poster.mjs: 2:1, eye centred, scale 0.8).
+   Sized so one shader unit matches the live canvas: poster height = stage height × scale / 0.8.
+   Mirrors eyeLayout() in components/webgl/eye/eye-controller.ts — change both together. */
+.eos-eye-stage {
+  container-type: size;
+}
+
+.eos-eye-poster {
+  --h: 100cqh;
+  --cx: 66cqw;
+  --cy: 50cqh;
+  position: absolute;
+  height: var(--h);
+  width: calc(var(--h) * 2);
+  left: calc(var(--cx) - var(--h));
+  top: calc(var(--cy) - var(--h) * 0.5);
+  /* fade the frame edge into the void so no rectangle shows */
+  -webkit-mask-image: radial-gradient(50% 50% at 50% 50%, #000 62%, transparent 100%);
+  mask-image: radial-gradient(50% 50% at 50% 50%, #000 62%, transparent 100%);
+}
+
+@container (max-aspect-ratio: 9/10) {
+  .eos-eye-poster {
+    --h: min(62.5cqh, 131.25cqw);
+    --cx: 50cqw;
+    --cy: 30cqh;
+  }
+}
+
+/* ───────────── Motion gating ─────────────
+   An inline head script adds .motion-ok (or .motion-reduce) before first paint.
+   Elements marked [data-reveal] start hidden only when GSAP will reveal them; a CSS
+   failsafe shows them anyway if the script never takes over. */
+.motion-ok [data-reveal]:not([data-revealed]),
+.motion-ok [data-hero]:not([data-revealed]) {
+  opacity: 0;
+  animation: eos-failsafe 0.4s ease-out 2.8s forwards;
+}
+
+@keyframes eos-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes eos-breathe {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  50% {
+    transform: scale(1.025);
+    opacity: 1;
+  }
+}
+
+@keyframes eos-scan {
+  0% {
+    transform: translateY(-120%);
+    opacity: 0;
+  }
+  15%,
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(120%);
+    opacity: 0;
+  }
+}
+
+@keyframes eos-pulse-ember {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes eos-shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

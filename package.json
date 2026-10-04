@@ -1,0 +1,30 @@
+{
+  "name": "eos",
+  "private": true,
+  "description": "EoS — The Eye Sees the Chain. On-chain observation interface for Robinhood Chain testnet.",
+  "packageManager": "pnpm@10.34.5",
+  "engines": {
+    "node": ">=20.9"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @eos/web dev",
+    "build": "pnpm --filter @eos/web build",
+    "start": "pnpm --filter @eos/web start",
+    "lint": "pnpm --filter @eos/web lint",
+    "typecheck": "pnpm --filter @eos/web typecheck",
+    "test": "pnpm --filter @eos/web test",
+    "test:e2e": "pnpm --filter @eos/web test:e2e",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "contracts:build": "pnpm --filter @eos/contracts build",
+    "contracts:test": "pnpm --filter @eos/contracts test",
+    "assets:optimize": "node scripts/optimize-assets.mjs",
+    "assets:eye-poster": "node scripts/render-eye-poster.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.63.0",
+    "prettier": "^3.6.2",
+    "prettier-plugin-tailwindcss": "^0.7.1",
+    "sharp": "^0.35.5"
+  }
+}
