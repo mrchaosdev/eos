@@ -16,7 +16,9 @@ export const tierSettings: Record<
   Exclude<QualityTier, "static">,
   { maxDpr: number; fps: number }
 > = {
-  high: { maxDpr: 2, fps: 60 },
+  // 1.5 instead of 2: ~44% fewer fragments on retina, invisible on soft fire, and it keeps
+  // the fixed full-screen backdrop at 60fps while the page scrolls over it.
+  high: { maxDpr: 1.5, fps: 60 },
   medium: { maxDpr: 1.25, fps: 60 },
   low: { maxDpr: 0.85, fps: 30 },
 }

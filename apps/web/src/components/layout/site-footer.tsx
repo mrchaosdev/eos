@@ -26,7 +26,11 @@ export function SiteFooter() {
             { href: "/about", label: "About" },
             { href: "/status", label: "Status" },
           ].map((item) => (
-            <Link key={item.href} href={item.href} className="eos-label hover:text-bone">
+            <Link
+              key={item.href}
+              href={item.href}
+              className="eos-label transition-colors hover:text-bone"
+            >
               {item.label}
             </Link>
           ))}
@@ -36,7 +40,7 @@ export function SiteFooter() {
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
-              className="eos-label hover:text-bone"
+              className="eos-label transition-colors hover:text-bone"
             >
               {item.label} ↗
             </a>

@@ -22,8 +22,10 @@ export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "sol
       data-variant={variant}
       className={cn(
         "fixed inset-x-0 top-0 z-40 h-(--header-height) border-b transition-[background-color,border-color] duration-300",
-        "border-transparent data-scrolled:border-iron data-scrolled:bg-obsidian/92 data-scrolled:backdrop-blur-sm",
-        variant === "solid" && "border-iron bg-obsidian/95 backdrop-blur-sm",
+        // No backdrop-filter: blurring over the live WebGL Eye forces a full re-composite on
+        // every frame and is the main source of scroll jank. A near-opaque fill reads the same.
+        "border-transparent data-scrolled:border-iron/80 data-scrolled:bg-void/94",
+        variant === "solid" && "border-iron/80 bg-void/96",
       )}
     >
       <a
@@ -34,7 +36,11 @@ export function SiteHeader({ variant = "overlay" }: { variant?: "overlay" | "sol
       </a>
       <div className="mx-auto flex h-full max-w-[1440px] items-center justify-between gap-4 px-4 md:px-8">
         <div className="flex items-center gap-8">
-          <Link href="/" aria-label="EoS home" className="shrink-0">
+          <Link
+            href="/"
+            aria-label="EoS home"
+            className="shrink-0 transition-opacity hover:opacity-80"
+          >
             <EosWordmark />
           </Link>
           <DesktopNav />

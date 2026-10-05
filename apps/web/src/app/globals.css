@@ -249,6 +249,33 @@
   animation: eos-failsafe 0.4s ease-out 2.8s forwards;
 }
 
+/* Route enter (app shell template): short, transform + opacity only, so it stays on the
+   compositor. Reduced motion gets no movement at all. */
+.motion-ok .eos-enter {
+  animation: eos-enter 320ms var(--ease-reveal) both;
+}
+
+/* Staggered entrance for dashboard blocks; ends with no transform so nothing stays layered. */
+.motion-ok .eos-rise {
+  animation: eos-enter 520ms var(--ease-reveal) both;
+  animation-delay: calc(var(--i, 0) * 60ms);
+}
+
+.motion-ok {
+  scroll-behavior: smooth;
+}
+
+@keyframes eos-enter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 @keyframes eos-failsafe {
   to {
     opacity: 1;

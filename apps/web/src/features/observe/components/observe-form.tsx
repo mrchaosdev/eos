@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import { useId, useState, type FormEvent } from "react"
 
 import { Button } from "@/components/ui/button"
+import { NETWORK_LABEL } from "@/lib/chain/chains"
 import { eyeState } from "@/lib/eye/eye-state"
 import { cn } from "@/lib/cn"
 
@@ -18,11 +19,14 @@ export function ObserveForm({
   defaultValue = "",
   size = "lg",
   autoFocus = false,
+  showNetwork = false,
   className,
 }: {
   defaultValue?: string
   size?: "lg" | "md"
   autoFocus?: boolean
+  /** Shows which network the target is read from, next to the submit button. */
+  showNetwork?: boolean
   className?: string
 }) {
   const router = useRouter()
@@ -87,6 +91,17 @@ export function ObserveForm({
             )}
           />
         </div>
+        {showNetwork ? (
+          <span
+            className={cn(
+              "hidden shrink-0 items-center gap-2 rounded-md border border-iron px-3.5 text-sm text-bone-muted sm:inline-flex",
+              size === "lg" ? "h-12" : "h-10",
+            )}
+          >
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-ok" />
+            {NETWORK_LABEL}
+          </span>
+        ) : null}
         <Button
           type="submit"
           variant="ember"

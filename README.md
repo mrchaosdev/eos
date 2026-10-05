@@ -60,6 +60,8 @@ eos/
 
 Requirements: Node ≥ 20.9 (22 LTS recommended), pnpm 10, and optionally Foundry for contracts.
 
+Step-by-step guide in Vietnamese (Windows, troubleshooting): [docs/HUONG_DAN_CHAY.md](docs/HUONG_DAN_CHAY.md).
+
 ```bash
 pnpm install
 cp apps/web/.env.example apps/web/.env.local   # optional: every value has a working default

@@ -7,9 +7,9 @@ import { durations, eases } from "@/lib/motion/timings"
 import { prefersReducedMotion } from "@/lib/motion/reduced-motion"
 
 /**
- * Hero intro (blueprint §43), synced with the shader's own ignite timeline: headline lines
- * at ~1.8s/2.05s, description 2.3s, CTA 2.5s, scroll hint 2.7s. Interaction is never
- * blocked — elements are clickable while they animate.
+ * Hero intro (blueprint §43). Copy starts ~0.9s in, while the shader is still igniting, so
+ * the page never feels like it is waiting on the Eye. Interaction is never blocked —
+ * elements are clickable while they animate.
  */
 export function HeroChoreography({
   children,
@@ -31,7 +31,7 @@ export function HeroChoreography({
 
       // Repeat visits in the same session skip the long wait.
       const seen = safeSessionFlag("eos.hero.seen")
-      const offset = seen ? 0.2 : 1.6
+      const offset = seen ? 0.15 : 0.9
 
       const tl = gsap.timeline({ delay: offset })
       for (const el of all) el.setAttribute("data-revealed", "")

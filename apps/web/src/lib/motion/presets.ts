@@ -7,8 +7,9 @@ export const revealPresets = {
     to: { yPercent: 0, opacity: 1, duration: durations.reveal, ease: eases.reveal },
   },
   panel: {
-    from: { y: 18, opacity: 0, scale: 0.985 },
-    to: { y: 0, opacity: 1, scale: 1, duration: durations.reveal, ease: eases.reveal },
+    // Translate + fade only: scaling re-rasterises text mid-flight and reads as a wobble.
+    from: { y: 20, opacity: 0 },
+    to: { y: 0, opacity: 1, duration: durations.reveal, ease: eases.reveal },
   },
   signal: {
     from: { opacity: 0, filter: "blur(8px)" },

@@ -45,6 +45,28 @@ export const explorerTransactionsPageSchema = z.object({
   items: z.array(explorerTransactionSchema),
 })
 
+/** `/smart-contracts/{address}`: verified source and compiler metadata. */
+export const explorerSmartContractSchema = z.object({
+  name: z.string().nullish(),
+  is_verified: z.boolean().nullish(),
+  is_fully_verified: z.boolean().nullish(),
+  language: z.string().nullish(),
+  compiler_version: z.string().nullish(),
+  optimization_enabled: z.boolean().nullish(),
+  optimization_runs: z.number().nullish(),
+  evm_version: z.string().nullish(),
+  license_type: z.string().nullish(),
+  verified_at: z.string().nullish(),
+  file_path: z.string().nullish(),
+  source_code: z.string().nullish(),
+  proxy_type: z.string().nullish(),
+})
+
+/** `/stats/charts/transactions`: daily transaction counts, newest first. */
+export const explorerTransactionsChartSchema = z.object({
+  chart_data: z.array(z.object({ date: z.string(), transactions_count: z.number() })),
+})
+
 export const explorerTokenBalancesSchema = z.array(
   z.object({
     token: z.object({
@@ -78,3 +100,5 @@ export type ExplorerAddress = z.infer<typeof explorerAddressSchema>
 export type ExplorerTransaction = z.infer<typeof explorerTransactionSchema>
 export type ExplorerTokenBalances = z.infer<typeof explorerTokenBalancesSchema>
 export type ExplorerStats = z.infer<typeof explorerStatsSchema>
+export type ExplorerTransactionsChart = z.infer<typeof explorerTransactionsChartSchema>
+export type ExplorerSmartContract = z.infer<typeof explorerSmartContractSchema>

@@ -6,8 +6,10 @@ import { serverEnv } from "@/lib/env/server"
 
 import {
   explorerAddressSchema,
+  explorerSmartContractSchema,
   explorerStatsSchema,
   explorerTokenBalancesSchema,
+  explorerTransactionsChartSchema,
   explorerTransactionsPageSchema,
 } from "./explorer-schemas"
 
@@ -45,4 +47,13 @@ export const explorerClient = {
   tokenBalances: (address: string) =>
     getJson(`/addresses/${address}/token-balances`, explorerTokenBalancesSchema),
   stats: () => getJson("/stats", explorerStatsSchema, { revalidate: 30 }),
+  /** The latest page (50) of validated transactions across the whole network. */
+  latestTransactions: () =>
+    getJson("/transactions?filter=validated", explorerTransactionsPageSchema, {
+      revalidate: 15,
+    }),
+  smartContract: (address: string) =>
+    getJson(`/smart-contracts/${address}`, explorerSmartContractSchema, { revalidate: 3600 }),
+  transactionsChart: () =>
+    getJson("/stats/charts/transactions", explorerTransactionsChartSchema, { revalidate: 600 }),
 }
