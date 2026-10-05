@@ -39,18 +39,18 @@ const jobs = [
     (s) => s.trim().resize({ width: 900 }).webp({ quality: 86 }),
   ],
 
-  // Dashboard banner: the Eye from the cinematic key visual, cropped clear of the baked-in
-  // copy and illustrative stat panels so no fake figures reach the product UI.
+  // Dashboard banner (/observe): 3:1 art made for the full-bleed banner, dark left third
+  // for the title. No baked-in copy or figures.
   [
-    src("marketing/eos-cinematic-hero-v1.png"),
-    "public/brand/eos-dashboard-banner.webp",
-    (s) => s.extract({ left: 380, top: 0, width: 880, height: 528 }).webp({ quality: 82 }),
+    src("ui/banner-db.png"),
+    "public/brand/eos-banner-db.webp",
+    (s) => s.resize({ width: 2172 }).webp({ quality: 82 }),
   ],
-  // Sidebar art: the lava pillar from the key visual's left edge, below its stat panel.
+  // Sidebar art: 3:8 portrait, black sky on top, lava in the lower two thirds.
   [
-    src("marketing/eos-cinematic-hero-v1.png"),
-    "public/brand/eos-sidebar-art.webp",
-    (s) => s.extract({ left: 0, top: 390, width: 360, height: 420 }).webp({ quality: 80 }),
+    src("ui/bg-sidebar-fix.png"),
+    "public/brand/eos-sidebar-bg.webp",
+    (s) => s.resize({ width: 600 }).webp({ quality: 80 }),
   ],
 
   // App icons from the square app icon, on void black so they read on any OS surface.
@@ -113,6 +113,8 @@ for (const [from, to, transform] of jobs) {
 // Outputs from earlier versions of this script.
 for (const stale of [
   "public/brand/eos-eye-poster.webp",
+  "public/brand/eos-dashboard-banner.webp",
+  "public/brand/eos-sidebar-art.webp",
   "public/brand/eos-emblem.webp",
   "public/brand/eos-eye-320.webp",
   "src/app/icon.svg",

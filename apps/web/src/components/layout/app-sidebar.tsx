@@ -14,19 +14,20 @@ export function AppSidebar() {
       aria-label="Sidebar"
     >
       <div className="sticky top-0 isolate flex h-svh flex-col overflow-hidden">
-        {/* Lava pillar from the key visual, fading up into the obsidian. Decorative only. */}
+        {/* Lava landscape (assets/ui/bg-sidebar-fix.png, 3:8): its sky is already black, so
+            it can run most of the height; the lava sits under the watchlist. Decorative only. */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[62%] [mask-image:linear-gradient(180deg,transparent,#000_45%)]"
+          className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-[80%] [mask-image:linear-gradient(180deg,transparent,#000_30%)]"
         >
           <Image
-            src="/brand/eos-sidebar-art.webp"
+            src="/brand/eos-sidebar-bg.webp"
             alt=""
             fill
             sizes="248px"
-            className="object-cover object-[30%_100%] opacity-70"
+            className="object-cover object-[35%_100%] opacity-85"
           />
-          <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_55%,rgba(10,10,11,0.7))]" />
+          <div className="absolute inset-0 bg-[linear-gradient(90deg,transparent_60%,rgba(10,10,11,0.55))]" />
         </div>
         <Link
           href="/"

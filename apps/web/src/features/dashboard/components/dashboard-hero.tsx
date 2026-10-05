@@ -1,9 +1,10 @@
 import Image from "next/image"
 
 /**
- * Dashboard banner, full-bleed under the transparent top bar: the Eye from the cinematic key
- * visual sits centre-right, the title left. The crop excludes the artwork's baked-in copy and
- * illustrative stats, so every number on this screen comes from the chain.
+ * Dashboard banner, full-bleed under the transparent top bar. The art (assets/ui/banner-db.png,
+ * 3:1) is made for this slot: its left third is dark for the title and the Eye sits at ~59%
+ * across, so the object position keeps the Eye in view down to phone widths. It carries no
+ * text or figures; every number on this screen comes from the chain.
  *
  * The negative margins cancel the app shell's padding and the 4rem top bar
  * (see app/(app)/layout.tsx) — change them together.
@@ -14,25 +15,21 @@ export function DashboardHero() {
       aria-labelledby="dashboard-title"
       className="relative isolate -mx-4 -mt-[5.5rem] overflow-hidden bg-void md:-mx-8 md:-mt-24"
     >
+      <Image
+        src="/brand/eos-banner-db.webp"
+        alt=""
+        aria-hidden="true"
+        fill
+        priority
+        sizes="(min-width: 1024px) calc(100vw - 248px), 100vw"
+        className="object-cover object-[59%_38%] opacity-70 md:opacity-100"
+      />
       <div
         aria-hidden="true"
-        className="absolute inset-y-0 right-0 w-full [mask-image:linear-gradient(90deg,transparent,#000_28%,#000_88%,transparent)] md:w-[80%]"
-      >
-        <Image
-          src="/brand/eos-dashboard-banner.webp"
-          alt=""
-          fill
-          priority
-          sizes="(min-width: 768px) 80vw, 100vw"
-          className="object-cover object-[50%_40%] opacity-60 md:opacity-100"
-        />
-      </div>
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-[radial-gradient(60%_80%_at_62%_45%,rgba(255,77,31,0.10),transparent_70%),linear-gradient(90deg,rgba(5,5,5,0.94)_0%,rgba(5,5,5,0.55)_38%,transparent_62%),linear-gradient(180deg,rgba(5,5,5,0.55)_0%,transparent_28%,transparent_62%,var(--eos-void)_100%)]"
+        className="absolute inset-0 bg-[linear-gradient(90deg,rgba(5,5,5,0.85)_0%,rgba(5,5,5,0.35)_32%,transparent_50%),linear-gradient(180deg,rgba(5,5,5,0.5)_0%,transparent_22%,transparent_70%,var(--eos-void)_100%)]"
       />
 
-      <div className="relative flex min-h-[300px] flex-col justify-center px-6 pt-24 pb-12 md:min-h-[400px] md:px-12 md:pt-28">
+      <div className="relative flex min-h-[320px] flex-col justify-center px-6 pt-24 pb-12 md:min-h-[440px] md:px-12 md:pt-28">
         <h1
           id="dashboard-title"
           className="mr-[-0.42em] text-[clamp(2.75rem,5.5vw,4.75rem)] leading-none font-extralight tracking-[0.42em] text-bone uppercase"
