@@ -2,6 +2,8 @@
 
 import { useState } from "react"
 
+import { EosMark } from "@/components/brand/eos-mark"
+
 import { Badge } from "@/components/ui/badge"
 import { signalRings, signalRules, type SignalRing } from "@/features/observe/signals/catalog"
 import { cn } from "@/lib/cn"
@@ -18,7 +20,69 @@ export function SignalChamber() {
   const ring = signalRings.find((r) => r.id === selected)!
 
   return (
-    <div>
+    <div className="grid gap-8 lg:grid-cols-[0.88fr_1.12fr] lg:gap-12">
+      <div
+        className="signal-map relative flex min-h-[340px] flex-col justify-between overflow-hidden rounded-[16px] border border-iron bg-obsidian p-5 md:min-h-[430px] md:p-7"
+        data-ring={selected}
+      >
+        <div className="relative z-10 flex items-start justify-between gap-4">
+          <div>
+            <p className="eos-label text-ember">Signal topology</p>
+            <p className="mt-2 max-w-[15rem] text-sm text-bone-muted">
+              A map of the rule groups EoS checks for each observation.
+            </p>
+          </div>
+          <span className="rounded-full border border-iron bg-ash/80 px-3 py-1 font-mono text-[0.6rem] tracking-[0.16em] text-bone-muted uppercase">
+            Rule map
+          </span>
+        </div>
+
+        <div className="signal-map__stage" aria-hidden="true">
+          <svg className="signal-map__links" viewBox="0 0 400 300" fill="none">
+            <path d="M200 150 200 28M200 150 350 85M200 150 326 260M200 150 74 260M200 150 50 85" />
+            <path className="signal-map__link signal-map__link--activity" d="M200 150 200 28" />
+            <path className="signal-map__link signal-map__link--value" d="M200 150 350 85" />
+            <path className="signal-map__link signal-map__link--counterparties" d="M200 150 326 260" />
+            <path className="signal-map__link signal-map__link--code" d="M200 150 74 260" />
+            <path className="signal-map__link signal-map__link--reputation" d="M200 150 50 85" />
+          </svg>
+          <span className="signal-map__orbit signal-map__orbit--outer" />
+          <span className="signal-map__orbit signal-map__orbit--middle" />
+          <span className="signal-map__orbit signal-map__orbit--inner" />
+          <span className="signal-map__core">
+            <EosMark className="size-12 md:size-14" title="" />
+          </span>
+          {signalRings.map((r, i) => {
+            const count = Object.values(signalRules).filter((rule) => rule.ring === r.id).length
+            return (
+              <span
+                key={r.id}
+                className={`signal-map__node signal-map__node--${r.id}`}
+                data-active={r.id === selected}
+              >
+                <span className="signal-map__node-dot" />
+                <span className="signal-map__node-copy">
+                  <span className="eos-label">
+                    0{i + 1} / {count} rules
+                  </span>
+                  <span className="mt-1 block font-mono text-[0.62rem] tracking-[0.12em] text-bone uppercase">
+                    {r.label}
+                  </span>
+                </span>
+              </span>
+            )
+          })}
+        </div>
+
+        <div className="relative z-10 flex items-center justify-between border-t border-iron pt-4">
+          <span className="eos-label">Selected ring</span>
+          <span className="font-mono text-xs tracking-[0.16em] text-bone uppercase">
+            {ring.label} <span className="text-ember">/ {rules.length.toString().padStart(2, "0")}</span>
+          </span>
+        </div>
+      </div>
+
+      <div className="min-w-0">
       <div role="radiogroup" aria-label="Signal rings" className="flex flex-wrap gap-2">
         {signalRings.map((r) => {
           const count = Object.values(signalRules).filter((rule) => rule.ring === r.id).length
@@ -61,6 +125,7 @@ export function SignalChamber() {
           </li>
         ))}
       </ul>
+      </div>
     </div>
   )
 }

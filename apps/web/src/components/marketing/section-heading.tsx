@@ -53,7 +53,7 @@ export function SectionShell({
     <section
       id={id}
       aria-labelledby={labelledBy}
-      className={cn("relative py-24 md:py-36", className)}
+      className={cn("relative py-20 md:py-28", className)}
     >
       <div className="mx-auto max-w-[1280px] px-4 md:px-8">{children}</div>
     </section>

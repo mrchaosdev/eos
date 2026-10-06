@@ -35,20 +35,22 @@ export function GazeSection() {
           </>
         }
       />
-      <div className="mt-16 md:mt-24">
+      <div className="mt-12 md:mt-16">
         <GazeScanner>
-          <ol className="grid gap-px overflow-hidden rounded-[14px] border border-iron bg-iron md:grid-cols-3">
+          <ol className="divide-y divide-iron/80 border-y border-iron/80">
             {statements.map((s, i) => (
               <li
                 key={s.word}
                 data-gaze-item
                 data-reveal="panel"
-                className="bg-obsidian p-7 transition-[opacity,background-color] duration-500 group-data-gaze-active/gaze:opacity-45 group-data-gaze-active/gaze:data-lit:bg-ash group-data-gaze-active/gaze:data-lit:opacity-100 md:p-10"
+                className="group relative grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 gap-y-3 px-2 py-7 transition-[opacity,background-color] duration-500 group-data-gaze-active/gaze:opacity-45 group-data-gaze-active/gaze:data-lit:bg-ash/35 group-data-gaze-active/gaze:data-lit:opacity-100 sm:grid-cols-[4rem_minmax(0,1fr)_minmax(14rem,0.8fr)] sm:items-center sm:gap-8 sm:px-5 md:py-9"
               >
-                <p className="eos-label">0{i + 1}</p>
-                <h3 className="eos-display mt-6 text-h3 text-bone">{s.word}</h3>
-                <p className="mt-4 text-lg text-bone">{s.line}</p>
-                <p className="mt-3 text-sm leading-relaxed text-bone-muted">{s.detail}</p>
+                <p className="font-mono text-sm tracking-[0.16em] text-ember sm:text-base">0{i + 1}<span className="text-bone-muted/50"> / 03</span></p>
+                <div>
+                  <h3 className="eos-display text-h3 text-bone">{s.word}</h3>
+                  <p className="mt-2 text-base text-bone sm:text-lg">{s.line}</p>
+                </div>
+                <p className="col-start-2 text-sm leading-relaxed text-bone-muted sm:col-start-auto sm:border-l sm:border-iron/80 sm:pl-5">{s.detail}</p>
               </li>
             ))}
           </ol>

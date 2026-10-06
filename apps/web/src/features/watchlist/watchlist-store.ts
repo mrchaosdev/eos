@@ -80,6 +80,35 @@ export const watchlist = {
   remove(address: string) {
     write(read().filter((item) => item.address.toLowerCase() !== address.toLowerCase()))
   },
+  updateLabel(address: string, label: string | null) {
+    write(
+      read().map((item) =>
+        item.address.toLowerCase() === address.toLowerCase()
+          ? { ...item, label }
+          : item,
+      ),
+    )
+  },
+  importItems(value: unknown): { ok: true; added: number } | { ok: false; reason: string } {
+    const parsed = z.array(itemSchema).max(MAX_ITEMS).safeParse(value)
+    if (!parsed.success) return { ok: false, reason: `Expected a JSON list of up to ${MAX_ITEMS} valid targets.` }
+    if (parsed.data.some((item) => item.chainId !== supportedChainId)) {
+      return { ok: false, reason: `All targets must belong to chain ${supportedChainId}.` }
+    }
+
+    const current = read()
+    const known = new Set(current.map((item) => item.address.toLowerCase()))
+    const imported: WatchlistItem[] = []
+    for (const item of parsed.data) {
+      const normalized = getAddress(item.address)
+      if (known.has(normalized.toLowerCase())) continue
+      known.add(normalized.toLowerCase())
+      imported.push({ ...item, address: normalized })
+    }
+    const added = Math.min(imported.length, Math.max(0, MAX_ITEMS - current.length))
+    if (added > 0) write([...current, ...imported.slice(0, added)])
+    return { ok: true, added }
+  },
 }
 
 export function useWatchlist(): readonly WatchlistItem[] {

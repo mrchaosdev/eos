@@ -231,6 +231,206 @@
   mask-image: radial-gradient(50% 50% at 50% 50%, #000 62%, transparent 100%);
 }
 
+/* The Signal Chamber uses CSS perspective and SVG geometry so the network map remains
+   crisp, interactive and inexpensive on devices without WebGL. */
+.signal-map {
+  background:
+    radial-gradient(ellipse at 50% 48%, color-mix(in oklab, var(--eos-blood-deep) 36%, transparent), transparent 55%),
+    linear-gradient(145deg, color-mix(in oklab, var(--eos-ash) 78%, transparent), var(--eos-void));
+}
+.signal-map::before,
+.signal-map::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.signal-map::before {
+  inset: 0;
+  opacity: 0.32;
+  background-image: linear-gradient(color-mix(in oklab, var(--eos-smoke) 24%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--eos-smoke) 24%, transparent) 1px, transparent 1px);
+  background-size: 34px 34px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 78%);
+}
+.signal-map::after {
+  inset: auto 0 0;
+  height: 35%;
+  background: linear-gradient(0deg, color-mix(in oklab, var(--eos-void) 72%, transparent), transparent);
+}
+.signal-map__stage {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 440px);
+  height: 270px;
+  margin: 0 auto;
+  perspective: 780px;
+  isolation: isolate;
+}
+.signal-map__orbit {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  border: 1px solid color-mix(in oklab, var(--eos-bone-muted) 20%, transparent);
+  border-radius: 50%;
+  transform-style: preserve-3d;
+  transform: translate(-50%, -50%) rotateX(64deg) rotateZ(-18deg);
+}
+.signal-map__orbit--outer { width: 92%; height: 72%; border-color: color-mix(in oklab, var(--eos-ember) 32%, transparent); }
+.signal-map__orbit--middle { width: 70%; height: 54%; }
+.signal-map__orbit--inner { width: 46%; height: 36%; border-style: dashed; }
+.signal-map__links { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.signal-map__links path { stroke: color-mix(in oklab, var(--eos-bone-muted) 18%, transparent); stroke-width: 1; stroke-dasharray: 3 7; }
+.signal-map__links .signal-map__link { opacity: 0; stroke: var(--eos-ember); stroke-width: 1.5; stroke-dasharray: 4 5; filter: drop-shadow(0 0 4px color-mix(in oklab, var(--eos-ember) 70%, transparent)); transition: opacity 240ms ease; }
+.signal-map[data-ring="activity"] .signal-map__link--activity,
+.signal-map[data-ring="value"] .signal-map__link--value,
+.signal-map[data-ring="counterparties"] .signal-map__link--counterparties,
+.signal-map[data-ring="code"] .signal-map__link--code,
+.signal-map[data-ring="reputation"] .signal-map__link--reputation { opacity: 1; }
+.signal-map__core {
+  position: absolute;
+  z-index: 3;
+  left: 50%; top: 50%;
+  display: grid; width: 74px; height: 74px; place-items: center;
+  border: 1px solid color-mix(in oklab, var(--eos-ember) 44%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle, color-mix(in oklab, var(--eos-blood) 28%, var(--eos-obsidian)), var(--eos-void) 72%);
+  box-shadow: 0 0 28px color-mix(in oklab, var(--eos-ember) 16%, transparent), inset 0 0 22px color-mix(in oklab, var(--eos-ember) 10%, transparent);
+  transform: translate(-50%, -50%);
+}
+.signal-map__node {
+  position: absolute;
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  opacity: 0.52;
+  transition: opacity 220ms ease, filter 220ms ease;
+}
+.signal-map__node[data-active="true"] { opacity: 1; filter: drop-shadow(0 0 8px color-mix(in oklab, var(--eos-ember) 25%, transparent)); }
+.signal-map__node-dot { width: 9px; height: 9px; flex: 0 0 auto; border: 1px solid var(--eos-bone-muted); border-radius: 50%; background: var(--eos-ash); box-shadow: 0 0 0 4px color-mix(in oklab, var(--eos-iron) 45%, transparent); }
+.signal-map__node[data-active="true"] .signal-map__node-dot { border-color: var(--eos-molten); background: var(--eos-ember); box-shadow: 0 0 12px color-mix(in oklab, var(--eos-ember) 70%, transparent), 0 0 0 5px color-mix(in oklab, var(--eos-ember) 14%, transparent); }
+.signal-map__node-copy { min-width: 92px; padding: 7px 9px; border: 1px solid color-mix(in oklab, var(--eos-bone-muted) 16%, transparent); border-radius: 7px; background: color-mix(in oklab, var(--eos-void) 88%, transparent); backdrop-filter: blur(8px); }
+.signal-map__node--activity { left: 50%; top: 1%; transform: translateX(-50%); flex-direction: column; }
+.signal-map__node--activity .signal-map__node-copy { text-align: center; }
+.signal-map__node--value { right: 0; top: 20%; }
+.signal-map__node--counterparties { right: 3%; bottom: 0; }
+.signal-map__node--code { left: 3%; bottom: 0; flex-direction: row-reverse; text-align: right; }
+.signal-map__node--reputation { left: 0; top: 20%; flex-direction: row-reverse; text-align: right; }
+@media (max-width: 480px) {
+  .signal-map__stage { height: 242px; }
+  .signal-map__node-copy { min-width: 78px; padding: 6px; }
+  .signal-map__node-copy .eos-label { font-size: 0.52rem; letter-spacing: 0.1em; }
+  .signal-map__node--value { right: -4px; }
+  .signal-map__node--reputation { left: -4px; }
+}
+
+.counterparty-panel {
+  background: radial-gradient(ellipse at 24% 52%, color-mix(in oklab, var(--eos-blood-deep) 22%, transparent), transparent 54%), var(--eos-obsidian);
+}
+.counterparty-map-stage {
+  isolation: isolate;
+  perspective: 900px;
+  background: radial-gradient(ellipse at center, color-mix(in oklab, var(--eos-iron) 38%, transparent), transparent 68%);
+}
+.counterparty-map-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.35;
+  background-image: linear-gradient(color-mix(in oklab, var(--eos-smoke) 22%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--eos-smoke) 22%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+  mask-image: radial-gradient(ellipse at center, black 12%, transparent 82%);
+}
+.counterparty-map-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  left: 50%; top: 50%;
+  width: 61%; aspect-ratio: 1;
+  border: 1px solid color-mix(in oklab, var(--eos-ember) 30%, transparent);
+  border-radius: 50%;
+  box-shadow: 0 0 40px color-mix(in oklab, var(--eos-ember) 7%, transparent), inset 0 0 34px color-mix(in oklab, var(--eos-ember) 6%, transparent);
+  transform: translate(-50%, -50%) rotateX(66deg) rotateZ(-16deg);
+  pointer-events: none;
+}
+.counterparty-map-edges { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.counterparty-edge { fill: none; stroke: color-mix(in oklab, var(--eos-bone-muted) 25%, transparent); stroke-dasharray: 5 8; transition: stroke 180ms ease, opacity 180ms ease; }
+.counterparty-edge.is-selected { stroke: var(--eos-ember); filter: drop-shadow(0 0 5px color-mix(in oklab, var(--eos-ember) 68%, transparent)); }
+.counterparty-center {
+  position: absolute;
+  z-index: 4;
+  left: 50%; top: 50%;
+  display: flex; width: 112px; height: 112px;
+  align-items: center; justify-content: center; flex-direction: column; gap: 5px;
+  border: 1px solid color-mix(in oklab, var(--eos-ember) 50%, transparent);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, color-mix(in oklab, var(--eos-blood) 34%, var(--eos-obsidian)), var(--eos-void) 76%);
+  box-shadow: 0 0 34px color-mix(in oklab, var(--eos-ember) 19%, transparent), inset 0 0 22px color-mix(in oklab, var(--eos-ember) 12%, transparent);
+  transform: translate(-50%, -50%) translateZ(34px);
+}
+.counterparty-center__eye { color: var(--eos-molten); font-family: var(--font-display); font-size: 1.1rem; letter-spacing: 0.2em; text-shadow: 0 0 14px color-mix(in oklab, var(--eos-ember) 62%, transparent); }
+.counterparty-center__address { color: var(--eos-bone-muted); font-family: var(--font-mono); font-size: 0.57rem; }
+.counterparty-node {
+  position: absolute;
+  z-index: 5;
+  display: flex; width: 86px;
+  align-items: center; flex-direction: column;
+  border: 0; background: transparent; padding: 0;
+  color: var(--eos-bone-muted); cursor: pointer;
+  transform: translate(-50%, -50%) translateZ(18px);
+  transition: color 180ms ease, filter 180ms ease;
+}
+.counterparty-node:hover, .counterparty-node[data-selected="true"] { color: var(--eos-bone); filter: drop-shadow(0 0 8px color-mix(in oklab, var(--eos-ember) 30%, transparent)); }
+.counterparty-node:focus-visible { outline: 2px solid var(--eos-ember); outline-offset: 4px; border-radius: 12px; }
+.counterparty-node__core { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid color-mix(in oklab, var(--eos-bone-muted) 36%, transparent); border-radius: 50%; background: color-mix(in oklab, var(--eos-ash) 92%, transparent); font-family: var(--font-mono); font-size: 0.7rem; box-shadow: 0 0 0 5px color-mix(in oklab, var(--eos-iron) 32%, transparent); transition: border-color 180ms ease, background 180ms ease, box-shadow 180ms ease; }
+.counterparty-node[data-selected="true"] .counterparty-node__core, .counterparty-node:hover .counterparty-node__core { border-color: var(--eos-ember); background: color-mix(in oklab, var(--eos-blood-deep) 72%, var(--eos-obsidian)); box-shadow: 0 0 18px color-mix(in oklab, var(--eos-ember) 28%, transparent), 0 0 0 5px color-mix(in oklab, var(--eos-ember) 12%, transparent); }
+.counterparty-node__label { margin-top: 8px; font-family: var(--font-mono); font-size: 0.58rem; }
+.counterparty-node__count { margin-top: 2px; color: color-mix(in oklab, var(--eos-bone-muted) 75%, transparent); font-family: var(--font-mono); font-size: 0.52rem; }
+.counterparty-map-legend { position: absolute; z-index: 5; bottom: 14px; left: 16px; display: inline-flex; align-items: center; gap: 7px; color: var(--eos-bone-muted); font-family: var(--font-mono); font-size: 0.58rem; letter-spacing: 0.12em; text-transform: uppercase; }
+.counterparty-map-legend i { width: 6px; height: 6px; border-radius: 50%; background: var(--eos-ember); box-shadow: 0 0 8px var(--eos-ember); }
+.status-topology {
+  background: radial-gradient(ellipse at 50% 70%, color-mix(in oklab, var(--eos-blood-deep) 26%, transparent), transparent 52%), linear-gradient(145deg, var(--eos-ash), var(--eos-void) 64%);
+}
+.status-topology::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.25;
+  background-image: linear-gradient(color-mix(in oklab, var(--eos-smoke) 22%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in oklab, var(--eos-smoke) 22%, transparent) 1px, transparent 1px);
+  background-size: 38px 38px;
+  mask-image: radial-gradient(ellipse at center, black, transparent 85%);
+}
+.status-topology__field { position: relative; z-index: 1; height: 300px; margin-top: 12px; perspective: 900px; }
+.status-topology__paths { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.status-topology__paths path { fill: none; stroke: color-mix(in oklab, var(--eos-bone-muted) 22%, transparent); stroke-width: 1.25; stroke-dasharray: 5 8; vector-effect: non-scaling-stroke; }
+.status-topology__core { position: absolute; top: 35%; left: 50%; display: flex; width: 112px; height: 112px; align-items: center; justify-content: center; flex-direction: column; border: 1px solid color-mix(in oklab, var(--eos-ember) 42%, transparent); border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, var(--eos-blood-deep) 45%, var(--eos-obsidian)), var(--eos-void) 74%); box-shadow: 0 0 42px color-mix(in oklab, var(--eos-ember) 14%, transparent), inset 0 0 24px color-mix(in oklab, var(--eos-ember) 10%, transparent); transform: translate(-50%, -50%) rotateX(8deg); }
+.status-topology__core-eye { color: var(--eos-molten); font-size: 2rem; line-height: 1; text-shadow: 0 0 18px color-mix(in oklab, var(--eos-ember) 60%, transparent); }
+.status-topology__node { position: absolute; display: flex; min-width: 170px; align-items: center; flex-direction: column; gap: 5px; padding: 12px 16px; border: 1px solid var(--eos-iron); border-radius: 10px; background: color-mix(in oklab, var(--eos-void) 90%, transparent); box-shadow: 0 16px 40px color-mix(in oklab, var(--eos-void) 65%, transparent); text-align: center; backdrop-filter: blur(10px); }
+.status-topology__node strong { color: var(--eos-bone); font-family: var(--font-mono); font-size: 0.8rem; font-weight: 500; }
+.status-topology__node--rpc { top: 4%; left: 3%; }
+.status-topology__node--explorer { top: 4%; right: 3%; }
+.status-topology__node--registry { bottom: 0; left: 50%; transform: translateX(-50%); }
+.status-topology__dot { width: 7px; height: 7px; margin-bottom: 2px; border-radius: 50%; background: var(--eos-bone-muted); }
+.status-topology__node[data-state="ok"] .status-topology__dot { background: var(--eos-ok); box-shadow: 0 0 10px color-mix(in oklab, var(--eos-ok) 62%, transparent); }
+.status-topology__node[data-state="warn"] .status-topology__dot { background: var(--eos-warn); box-shadow: 0 0 10px color-mix(in oklab, var(--eos-warn) 55%, transparent); }
+.status-topology__node[data-state="down"] .status-topology__dot { background: var(--eos-danger); box-shadow: 0 0 10px color-mix(in oklab, var(--eos-danger) 55%, transparent); }
+@media (max-width: 640px) {
+  .status-topology__field { height: 380px; }
+  .status-topology__core { top: 47%; width: 88px; height: 88px; }
+  .status-topology__node { min-width: 142px; padding: 10px; }
+  .status-topology__node--rpc { top: 0; left: 0; }
+  .status-topology__node--explorer { top: 0; right: 0; }
+  .status-topology__node--registry { bottom: 0; }
+}
+@media (max-width: 480px) {
+  .counterparty-map-stage { min-height: 300px; }
+  .counterparty-node { width: 70px; }
+  .counterparty-node__core { width: 32px; height: 32px; }
+  .counterparty-center { width: 90px; height: 90px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .signal-map__link, .signal-map__node { transition: none; }
+  .counterparty-edge, .counterparty-node, .counterparty-node__core { transition: none; }
+}
+
 @container (max-aspect-ratio: 9/10) {
   .eos-eye-poster {
     --h: min(62.5cqh, 131.25cqw);

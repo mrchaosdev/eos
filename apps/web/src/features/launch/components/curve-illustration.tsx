@@ -15,20 +15,20 @@ export function CurveIllustration({ className }: { className?: string }) {
       >
         <defs>
           <linearGradient id="curve-stroke" x1="0" x2="1" y1="0" y2="0">
-            <stop offset="0%" stopColor="#460906" />
-            <stop offset="55%" stopColor="#FF4D1F" />
-            <stop offset="100%" stopColor="#FFB000" />
+            <stop offset="0%" stopColor="var(--eos-blood-deep)" />
+            <stop offset="55%" stopColor="var(--eos-ember)" />
+            <stop offset="100%" stopColor="var(--eos-molten)" />
           </linearGradient>
           <linearGradient id="curve-fill" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" stopColor="#FF4D1F" stopOpacity="0.16" />
-            <stop offset="100%" stopColor="#FF4D1F" stopOpacity="0" />
+            <stop offset="0%" stopColor="var(--eos-ember)" stopOpacity="0.16" />
+            <stop offset="100%" stopColor="var(--eos-ember)" stopOpacity="0" />
           </linearGradient>
         </defs>
         {[50, 100, 150].map((y) => (
-          <line key={y} x1="20" x2="390" y1={y} y2={y} stroke="#1A1A1D" strokeWidth="1" />
+          <line key={y} x1="20" x2="390" y1={y} y2={y} stroke="var(--eos-iron)" strokeWidth="1" />
         ))}
-        <line x1="20" x2="390" y1="200" y2="200" stroke="#2A2728" strokeWidth="1" />
-        <line x1="20" x2="20" y1="20" y2="200" stroke="#2A2728" strokeWidth="1" />
+        <line x1="20" x2="390" y1="200" y2="200" stroke="var(--eos-smoke)" strokeWidth="1" />
+        <line x1="20" x2="20" y1="20" y2="200" stroke="var(--eos-smoke)" strokeWidth="1" />
         <path d="M20 196 C 140 190, 250 160, 390 30 L390 200 L20 200 Z" fill="url(#curve-fill)" />
         <path
           d="M20 196 C 140 190, 250 160, 390 30"
@@ -37,12 +37,12 @@ export function CurveIllustration({ className }: { className?: string }) {
           strokeWidth="2.2"
           strokeLinecap="round"
         />
-        <circle cx="390" cy="30" r="4" fill="#FFB000" />
-        <circle cx="390" cy="30" r="10" fill="none" stroke="#FF6A00" strokeOpacity="0.45" />
+        <circle cx="390" cy="30" r="4" fill="var(--eos-molten)" />
+        <circle cx="390" cy="30" r="10" fill="none" stroke="var(--eos-inferno)" strokeOpacity="0.45" />
         <text
           x="24"
           y="214"
-          fill="#A69E92"
+          fill="var(--eos-bone-muted)"
           fontSize="9"
           fontFamily="var(--font-geist-mono)"
           letterSpacing="1.5"
@@ -52,7 +52,7 @@ export function CurveIllustration({ className }: { className?: string }) {
         <text
           x="12"
           y="24"
-          fill="#A69E92"
+          fill="var(--eos-bone-muted)"
           fontSize="9"
           fontFamily="var(--font-geist-mono)"
           letterSpacing="1.5"

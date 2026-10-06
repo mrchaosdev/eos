@@ -21,7 +21,6 @@ export function HeroSection() {
         aria-hidden="true"
         className="absolute inset-0 bg-[linear-gradient(180deg,transparent_26%,rgba(5,5,5,0.82)_46%,rgba(5,5,5,0.96)_78%)] md:bg-[linear-gradient(90deg,rgba(5,5,5,0.88)_0%,rgba(5,5,5,0.55)_38%,transparent_62%),linear-gradient(180deg,transparent_60%,rgba(5,5,5,0.9)_100%)]"
       />
-
       <HeroChoreography className="relative z-10 mx-auto flex min-h-svh max-w-[1440px] flex-col justify-end px-4 pt-(--header-height) pb-14 md:justify-center md:px-8 md:pb-20">
         <div className="max-w-2xl">
           <p data-hero="meta" className="eos-label mb-6 flex items-center gap-3">

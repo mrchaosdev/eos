@@ -19,6 +19,7 @@ export default async function StatusPage() {
   await connection()
   const snapshot = await readNetworkSnapshot()
   const { rpc, explorer } = snapshot
+  const overall = !rpc.ok ? "Unavailable" : !explorer.ok ? "Degraded" : "Operational"
 
   return (
     <div className="space-y-8">
@@ -29,6 +30,48 @@ export default async function StatusPage() {
           Checked {formatUtc(snapshot.fetchedAt)}. Reload to re-check.
         </p>
       </header>
+
+      <section className="status-topology relative overflow-hidden rounded-[16px] border border-iron bg-obsidian p-5 md:p-8" aria-labelledby="topology-title">
+        <div className="relative z-10 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+          <div>
+            <p className="eos-label text-ember">Dependency field</p>
+            <h2 id="topology-title" className="eos-display mt-2 text-2xl text-bone">Service topology</h2>
+            <p className="mt-2 max-w-xl text-sm text-bone-muted">Live reads flow through the RPC and explorer index. The registry is used only when a user chooses to record an observation.</p>
+          </div>
+          <Badge tone={overall === "Operational" ? "ok" : overall === "Degraded" ? "warn" : "danger"}>{overall}</Badge>
+        </div>
+
+        <div className="status-topology__field" role="img" aria-label={`RPC ${rpc.ok ? "operational" : "unavailable"}; explorer ${explorer.ok ? "operational" : "degraded"}; EoS registry ${eosRegistry.address ? "deployed" : "not deployed"}`}>
+          <svg className="status-topology__paths" viewBox="0 0 900 220" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M450 110 C330 110 260 54 145 54" />
+            <path d="M450 110 C570 110 640 54 755 54" />
+            <path d="M450 110 C450 160 450 170 450 196" />
+          </svg>
+          <div className="status-topology__node status-topology__node--rpc" data-state={rpc.ok ? "ok" : "down"}>
+            <span className="status-topology__dot" />
+            <span className="eos-label">Robinhood RPC</span>
+            <strong>{rpc.ok ? `${rpc.latencyMs} ms` : "Unavailable"}</strong>
+            <span className="text-xs text-bone-muted">Chain {robinhoodTestnet.id}</span>
+          </div>
+          <div className="status-topology__core">
+            <span className="eos-label text-ember">EoS</span>
+            <span className="status-topology__core-eye" aria-hidden="true">◎</span>
+            <span className="font-mono text-[0.6rem] tracking-[0.14em] text-bone-muted uppercase">Observe</span>
+          </div>
+          <div className="status-topology__node status-topology__node--explorer" data-state={explorer.ok ? "ok" : "warn"}>
+            <span className="status-topology__dot" />
+            <span className="eos-label">Explorer index</span>
+            <strong>{explorer.ok ? "Operational" : "Degraded"}</strong>
+            <span className="text-xs text-bone-muted">Indexed activity</span>
+          </div>
+          <div className="status-topology__node status-topology__node--registry" data-state={eosRegistry.address ? "ok" : "idle"}>
+            <span className="status-topology__dot" />
+            <span className="eos-label">EoS Registry</span>
+            <strong>{eosRegistry.address ? "Deployed" : "Not deployed"}</strong>
+            <span className="text-xs text-bone-muted">Optional on-chain record</span>
+          </div>
+        </div>
+      </section>
 
       <div className="grid gap-4 md:grid-cols-3">
         <Panel>

@@ -9,6 +9,7 @@ import { ObserveRequestError } from "../api/request-observation"
 import { ACTIVITY_SAMPLE_NOTE } from "../constants"
 import { useObservation } from "../hooks/use-observation"
 import { ActivityTable } from "./activity-table"
+import { CounterpartyMap } from "./counterparty-map"
 import { MetricGrid } from "./metric-grid"
 import { ObservationError, ObservationSkeleton } from "./observation-states"
 import { RawPanel } from "./raw-panel"
@@ -72,6 +73,9 @@ export function ObservationView({ address }: { address: `0x${string}` }) {
         </TabsList>
 
         <TabsContent value="overview" className="space-y-8">
+          {activity ? (
+            <CounterpartyMap target={observation.target} items={activity.items} />
+          ) : null}
           <section aria-labelledby="overview-signals" className="space-y-3">
             <h2 id="overview-signals" className="eos-label text-bone">
               Signals
@@ -88,8 +92,14 @@ export function ObservationView({ address }: { address: `0x${string}` }) {
         </TabsContent>
 
         <TabsContent value="activity" className="space-y-3">
-          <p className="text-xs text-bone-muted">{ACTIVITY_SAMPLE_NOTE}</p>
-          {activity ? <ActivityTable items={activity.items} /> : <ExplorerMissing />}
+          {activity ? (
+            <>
+              <p className="text-xs text-bone-muted">{ACTIVITY_SAMPLE_NOTE}</p>
+              <ActivityTable items={activity.items} />
+            </>
+          ) : (
+            <ExplorerMissing />
+          )}
         </TabsContent>
 
         <TabsContent value="tokens">

@@ -58,12 +58,30 @@ export function LaunchChecklist() {
   ]
 
   const doneCount = items.filter((i) => i.done).length
+  const progress = Math.round((doneCount / items.length) * 100)
+  const next = items.find((item) => !item.done)
 
   return (
-    <div>
-      <p className="eos-label mb-4">
-        {doneCount} / {items.length} complete
-      </p>
+    <div className="space-y-5">
+      <div>
+        <div className="mb-2 flex items-center justify-between gap-3">
+          <p className="eos-label">Launch readiness</p>
+          <p className="font-mono text-xs text-bone tabular-nums">{doneCount} / {items.length}</p>
+        </div>
+        <div
+          role="progressbar"
+          aria-label="Launch checklist progress"
+          aria-valuemin={0}
+          aria-valuemax={100}
+          aria-valuenow={progress}
+          className="h-1.5 overflow-hidden rounded-full bg-iron"
+        >
+          <div className="h-full rounded-full bg-gradient-to-r from-blood to-ember transition-[width] duration-500" style={{ width: `${progress}%` }} />
+        </div>
+        <p className="mt-2 text-xs text-bone-muted" aria-live="polite">
+          {next ? <>Next: <span className="text-bone">{next.label}</span> <span className="text-iron">·</span> {next.note}</> : "All configured launch checks are complete."}
+        </p>
+      </div>
       <ul className="space-y-1">
         {items.map((item) => (
           <li key={item.label} className="flex items-start gap-3 rounded-md px-2 py-2.5">
